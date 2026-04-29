@@ -1,0 +1,38 @@
+.footer {
+  display: flex;
+
+  height: 48px;
+  box-sizing: border-box;
+  align-items: center;
+  justify-content: center;
+  background-color: #fcfaef;
+  font-size: 8px;
+  color: #191919;
+
+  @include on-tablet {
+    height: 64px;
+    font-size: 10px;
+  }
+
+  @include on-desktop {
+    height: 96px;
+    font-size: 12px;
+  }
+
+  &__arrow {
+    height: 12px;
+    margin-left: 15px;
+
+    @include on-tablet {
+      height: 16px;
+      margin-left: 20px;
+    }
+
+    @include on-desktop {
+      height: 18px;
+      margin-left: 30px;
+    }
+
+    @include hover(transform, scale(1.2));
+  }
+}

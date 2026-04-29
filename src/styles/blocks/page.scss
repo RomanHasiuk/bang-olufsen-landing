@@ -1,0 +1,64 @@
+html, body {
+  overflow-x: clip;
+  width: 100%;
+}
+
+.section-title {
+  opacity: 0;
+  transform: translateY(50px);
+  transition: all 0.8s ease-out;
+
+  &._active {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.staggered-item {
+  opacity: 0;
+  transform: translateY(50px);
+  transition: all 0.8s ease-out;
+  transition-delay: var(--delay, 0s);
+
+  &._active {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.page {
+  font-family: Manrope, Arial, Helvetica, sans-serif;
+  font-size: 16px;
+  line-height: 140%;
+  color: $main-text-color;
+
+  scroll-behavior: smooth;
+
+  &__body {
+    margin: 0;
+    min-width: 320px;
+
+    &:has(.page__menu:target) {
+      overflow: hidden;
+    }
+  }
+
+  &__menu {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 999;
+
+    opacity: 0;
+    transform: translateX(-100%);
+    transition: all $effect-duration;
+    pointer-events: none;
+
+    &:target {
+      opacity: 1;
+      transform: translateX(0);
+      pointer-events: all;
+    }
+  }
+}
